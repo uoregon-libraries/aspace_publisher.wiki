@@ -13,10 +13,10 @@
 - case resource update (eg becomes published)
   - alma_crup_handler 
     - getMmsId sets args.MmsId = user def str 2
-    - ExtractTCData initalizes tcmap, sets "boundwith" = "true" in tcmap if bw entry
+    - ExtractTCData initializes tcmap, sets "boundwith" = "true" in tcmap if bw entry
     -  CheckTCMap uses tc entries' barcodes to try fetching item records
        - updates tcmap entries 'mms_id' if bw
-       - updates tcmap entries holding_id and item_id 
+       - updates tcmap entries 'ils_holding' and 'ils_item' 
   - ProcessBib no change
   - ProcessBoundwith updates bwbibs (i.e. checks for 774)
     - if non-bw tc listed
