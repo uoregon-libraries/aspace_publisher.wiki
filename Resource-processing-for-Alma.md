@@ -1,7 +1,10 @@
 - case new resource
   - alma_crup_handler 
     - getMmsId sets args.MmsId = user defined string 2 (i.e. empty)
-    - ExtractTCData initializes tcmap, sets "boundwith" = "true" in tcmap if bw entry
+    - ExtractTCData 
+      - initializes tcmap
+      - sets "boundwith" = "true" in tcmap if bw entry
+      - sets ils_holding and ils_item
     -  CheckTCMap uses tc entries' barcodes to try fetching item records
        -  updates tcmap entries 'mms_id' if bw
   - ProcessBib creates new bib
@@ -10,26 +13,25 @@
       -  ProcessHolding create holding
       -  ProcessItems create items
 
-- case resource update (eg becomes published)
+- case resource update (eg becomes published, less frequently: flips back to unpublished)
   - alma_crup_handler 
     - getMmsId sets args.MmsId = user def str 2
     - ExtractTCData initializes tcmap, sets "boundwith" = "true" in tcmap if bw entry
     -  CheckTCMap uses tc entries' barcodes to try fetching item records
        - updates tcmap entries 'mms_id' if bw
-       - updates tcmap entries 'ils_holding' and 'ils_item' 
   - ProcessBib no change
   - ProcessBoundwith updates bwbibs (i.e. checks for 774)
     - if non-bw tc listed
-      - ProcessHolding holding updated
+      - ProcessHolding holding is updated if switching to published
       - ProcessItems items updated
 
 - case new top container-notBoundwith <br>
 #essentially a cross between the first 2 cases
   - alma_crup_handler
-    -  CheckTCMap uses tc entries' barcodes to try fetching item records
-       - tcmap entries will either be set with holding/item ids or left empty
+    -  ExtractTCData 
+       - will show ils ids for existing tcs and empty for new tcs
   - ProcessBoundwith
-    - will try to set args.HoldingId with non-bw tcmap entry "ils_holding" (may be empty)
+    - will try to set args.HoldingId with non-bw tcmap entry "ils_holding"
   - ProcessHolding
     - create or update holding (depending on args.HoldingId)
   - ProcessItems
