@@ -7,3 +7,5 @@ For details on what is in the digital object representation, see https://archive
 To use the workflow:
 log into ArchivesSpace by providing your credentials at /as/login.html
 then submit your json file at /as/do.html
+
+The system will return aspace's responses to creating the digital objects and updating the archival object or resource (i.e. making the digital object an instance of the archival object or resource).
